@@ -58,7 +58,14 @@ section { margin-top: 3.2mm; }
   font-size: 1.22em; line-height: 1.36; font-style: italic; margin: 0;
   padding: 2.4mm 0 2.6mm; border-bottom: .6pt solid var(--rule);
 }
-.briefing p::first-letter { font-family: "Masthead", serif; font-style: normal; font-size: 2.1em; float: left; line-height: .9; margin: .4mm 1.2mm 0 0; }
+/* Drop cap spanning two lines. A real span, because WeasyPrint's ::first-letter float
+   doesn't push the first line's text aside. Size = (line-height + text cap height) / Playfair cap height. */
+.briefing .dropcap {
+  float: left;
+  font-family: "Masthead", serif; font-style: normal; font-weight: 900;
+  font-size: 2.85em; line-height: .95;
+  margin: .02em .07em 0 0;
+}
 .briefing { margin-top: 0; }
 
 /* Two-column rows */
