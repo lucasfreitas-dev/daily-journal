@@ -1,0 +1,58 @@
+# O Matinal — non-secret settings. Secrets live in .env.
+
+[reader]
+name = "Lucas"
+
+[location]
+name = "Campos dos Goytacazes"
+latitude = -21.75
+longitude = -41.32
+timezone = "America/Sao_Paulo"
+
+[claude]
+model = "sonnet"
+timeout_seconds = 300
+
+[news]
+max_per_feed = 10
+max_age_hours = 36
+
+[[news.feeds]]
+section = "Tech"
+name = "Hacker News"
+url = "https://hnrss.org/frontpage?count=15"
+
+[[news.feeds]]
+section = "Tech"
+name = "Ars Technica"
+url = "https://feeds.arstechnica.com/arstechnica/index"
+
+[[news.feeds]]
+section = "Tech"
+name = "The Verge"
+url = "https://www.theverge.com/rss/index.xml"
+
+[[news.feeds]]
+section = "Mundo"
+name = "BBC World"
+url = "https://feeds.bbci.co.uk/news/world/rss.xml"
+
+[[news.feeds]]
+section = "Mundo"
+name = "Al Jazeera"
+url = "https://www.aljazeera.com/xml/rss/all.xml"
+
+[[news.feeds]]
+section = "Mundo"
+name = "BBC Brasil"
+url = "https://feeds.bbci.co.uk/portuguese/rss.xml"
+
+[[news.feeds]]
+section = "Finanças"
+name = "InfoMoney"
+url = "https://www.infomoney.com.br/feed/"
+
+[[news.feeds]]
+section = "Finanças"
+name = "CNBC"
+url = "https://www.cnbc.com/id/100003114/device/rss/rss.html"

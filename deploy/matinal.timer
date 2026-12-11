@@ -1,0 +1,10 @@
+[Unit]
+Description=Print O Matinal every morning
+
+[Timer]
+# Starts at 06:20 so the page is in the tray by ~06:30.
+OnCalendar=*-*-* 06:20:00 America/Sao_Paulo
+Persistent=false
+
+[Install]
+WantedBy=timers.target

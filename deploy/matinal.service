@@ -1,0 +1,12 @@
+[Unit]
+Description=O Matinal — build and print today's edition
+Wants=network-online.target
+After=network-online.target wg-quick@wg0.service cups.service
+
+[Service]
+Type=oneshot
+User=matinal
+WorkingDirectory=/opt/o-matinal
+Environment=PATH=/home/matinal/.local/bin:/usr/local/bin:/usr/bin:/bin
+ExecStart=/opt/o-matinal/.venv/bin/matinal --print
+TimeoutStartSec=15min

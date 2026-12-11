@@ -1,0 +1,129 @@
+@font-face { font-family: "Masthead"; src: url("fonts/playfair-display-latin-900-normal.ttf"); font-weight: 900; }
+@font-face { font-family: "Serif"; src: url("fonts/source-serif-4-latin-400-normal.ttf"); font-weight: 400; }
+@font-face { font-family: "Serif"; src: url("fonts/source-serif-4-latin-400-italic.ttf"); font-weight: 400; font-style: italic; }
+@font-face { font-family: "Serif"; src: url("fonts/source-serif-4-latin-600-normal.ttf"); font-weight: 600; }
+@font-face { font-family: "Serif"; src: url("fonts/source-serif-4-latin-700-normal.ttf"); font-weight: 700; }
+@font-face { font-family: "Sans"; src: url("fonts/inter-latin-400-normal.ttf"); font-weight: 400; }
+@font-face { font-family: "Sans"; src: url("fonts/inter-latin-600-normal.ttf"); font-weight: 600; }
+@font-face { font-family: "Sans"; src: url("fonts/inter-latin-700-normal.ttf"); font-weight: 700; }
+
+:root {
+  --ink: #111;
+  --muted: #555;
+  --rule: #111;
+  --hair: #bbb;
+  --up: #1b7a3a;
+  --down: #c0282d;
+}
+
+@page { size: A4; margin: 10mm 11mm 9mm; }
+
+* { box-sizing: border-box; }
+html { font-size: 9.6pt; }
+body.density-1 { font-size: 9.1pt; }
+body.density-2 { font-size: 8.6pt; }
+body.density-3 { font-size: 8.1pt; }
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: #fff;
+  font-family: "Serif", "DejaVu Serif", serif;
+  line-height: 1.32;
+  hyphens: auto;
+}
+
+/* Masthead */
+.masthead { text-align: center; border-bottom: 3pt double var(--rule); padding-bottom: 1.5mm; }
+.mh-top {
+  display: flex; justify-content: space-between;
+  font: 600 7pt "Sans", sans-serif; text-transform: uppercase; letter-spacing: .08em;
+  border-bottom: .6pt solid var(--rule); padding-bottom: 1mm;
+}
+.masthead h1 {
+  font: 900 40pt/1 "Masthead", serif; margin: 2mm 0 1mm; letter-spacing: -.01em;
+}
+.mh-date { font: 600 8pt "Sans", sans-serif; text-transform: uppercase; letter-spacing: .14em; }
+
+/* Section headings */
+h2 {
+  font: 700 7.4pt "Sans", sans-serif; text-transform: uppercase; letter-spacing: .12em;
+  border-bottom: .8pt solid var(--rule); padding-bottom: .8mm; margin: 0 0 1.6mm;
+}
+h2 .sub { font-weight: 400; color: var(--muted); letter-spacing: .04em; text-transform: none; margin-left: 2mm; }
+section { margin-top: 3.2mm; }
+
+/* Briefing */
+.briefing p {
+  font-size: 1.22em; line-height: 1.36; font-style: italic; margin: 0;
+  padding: 2.4mm 0 2.6mm; border-bottom: .6pt solid var(--rule);
+}
+.briefing p::first-letter { font-family: "Masthead", serif; font-style: normal; font-size: 2.1em; float: left; line-height: .9; margin: .4mm 1.2mm 0 0; }
+.briefing { margin-top: 0; }
+
+/* Two-column rows */
+.row { display: flex; gap: 6mm; }
+.row .col { flex: 1 1 0; min-width: 0; }
+.row .agenda { flex: 1.05 1 0; }
+
+/* Agenda */
+.events { list-style: none; margin: 0; padding: 0; }
+.events li { display: flex; gap: 2.5mm; padding: .9mm 0; border-bottom: .4pt dotted var(--hair); }
+.events .time { font: 600 .86em "Sans", sans-serif; width: 13mm; flex: none; padding-top: .3mm; }
+.events .what em { color: var(--muted); font-size: .92em; }
+.empty { color: var(--muted); font-style: italic; margin: 1mm 0; }
+
+/* Weather */
+.wx-now { display: flex; align-items: center; gap: 3mm; }
+.wx-temps .tmax { font: 700 22pt/1 "Sans", sans-serif; }
+.wx-temps .tmin { font: 400 13pt "Sans", sans-serif; color: var(--muted); margin-left: 1mm; }
+.wx-label { font-size: .95em; }
+.wx-facts { margin-left: auto; font: 400 .82em/1.5 "Sans", sans-serif; text-align: right; }
+.wx-hours { width: 100%; border-collapse: collapse; margin-top: 2mm; font: 400 .78em "Sans", sans-serif; text-align: center; }
+.wx-hours td { padding: .3mm 0; }
+.wx-hours tr:first-child td { color: var(--muted); }
+.wx-hours .t td { font-weight: 600; }
+.wx-hours .r td { color: #1e6fd9; }
+.ico { vertical-align: middle; }
+
+/* Stories */
+.cols { column-count: 2; column-gap: 6mm; column-rule: .4pt solid var(--hair); }
+.story { break-inside: avoid; margin-bottom: 2.2mm; }
+.kicker { font: 700 6.6pt "Sans", sans-serif; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
+.story h3 { font-weight: 700; font-size: 1.08em; line-height: 1.2; margin: .4mm 0 .5mm; }
+.story p { margin: 0; text-align: justify; }
+.story.lead h3 { font-size: 1.4em; }
+.review-markets { margin: 1mm 0 0; padding-top: 1.5mm; border-top: .4pt solid var(--hair); }
+
+/* Sunday: week ahead */
+.ahead-intro { margin: 0 0 1.5mm; }
+.highlights { margin: 0 0 2mm; padding-left: 4mm; }
+.highlights li { margin-bottom: .4mm; }
+.week-grid { width: 100%; border-collapse: collapse; table-layout: fixed; font: 400 .76em/1.3 "Sans", sans-serif; }
+.week-grid th { font-weight: 700; text-transform: uppercase; letter-spacing: .06em; border-bottom: .6pt solid var(--rule); padding: .6mm .8mm; text-align: left; }
+.week-grid td { vertical-align: top; padding: .8mm; border-right: .4pt solid var(--hair); }
+.week-grid td:last-child { border-right: none; }
+.wk-wx td { border-bottom: .4pt dotted var(--hair); }
+.wk-wx span { color: var(--muted); }
+.wk-e { margin-bottom: .6mm; }
+.wk-more { color: var(--muted); }
+
+/* Markets */
+.tiles { display: flex; gap: 3mm; }
+.tile { flex: 1 1 0; border-left: 1.4pt solid var(--rule); padding: .3mm 0 .3mm 2mm; font-family: "Sans", sans-serif; }
+.m-label { font-size: .74em; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+.m-value { font-weight: 700; font-size: 1.08em; }
+.m-pct { font-size: .82em; font-weight: 600; font-family: "Sans", "DejaVu Sans", sans-serif; }
+.m-pct.up { color: var(--up); }
+.m-pct.down { color: var(--down); }
+
+/* Corner */
+.corner .year { font-family: "Masthead", serif; font-size: 1.2em; margin-right: 1mm; }
+.corner p { margin: 0; }
+blockquote { margin: 0; font-style: italic; font-size: 1.08em; }
+blockquote cite { display: block; font-style: normal; font: 600 .78em "Sans", sans-serif; margin-top: .8mm; color: var(--muted); }
+
+footer {
+  margin-top: 3mm; padding-top: 1mm; border-top: .6pt solid var(--rule);
+  font: 400 6.4pt "Sans", sans-serif; color: var(--muted); text-align: center;
+}

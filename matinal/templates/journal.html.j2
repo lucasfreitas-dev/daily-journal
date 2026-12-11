@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>O Matinal — {{ today_long }}</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="density-{{ density }} kind-{{ kind }}">
+
+{%- macro icon(name, size=14) -%}
+<svg class="ico" width="{{ size }}" height="{{ size }}" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+{%- if name == "sun" -%}
+  <circle cx="12" cy="12" r="5" fill="#f2a900"/>
+  <g stroke="#f2a900" stroke-width="2" stroke-linecap="round">
+    <line x1="12" y1="1.5" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22.5"/>
+    <line x1="1.5" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22.5" y2="12"/>
+    <line x1="4.6" y1="4.6" x2="6.3" y2="6.3"/><line x1="17.7" y1="17.7" x2="19.4" y2="19.4"/>
+    <line x1="4.6" y1="19.4" x2="6.3" y2="17.7"/><line x1="17.7" y1="6.3" x2="19.4" y2="4.6"/>
+  </g>
+{%- elif name == "partly" -%}
+  <circle cx="9" cy="9" r="4.5" fill="#f2a900"/>
+  <path d="M7 19.5h10.5a4 4 0 0 0 .4-8 5.5 5.5 0 0 0-10.6 1.6A3.2 3.2 0 0 0 7 19.5z" fill="#fff" stroke="#555" stroke-width="1.6"/>
+{%- elif name == "rain" -%}
+  <path d="M6.5 15h11a4 4 0 0 0 .4-8 5.5 5.5 0 0 0-10.6 1.6A3.2 3.2 0 0 0 6.5 15z" fill="#fff" stroke="#555" stroke-width="1.6"/>
+  <g stroke="#1e6fd9" stroke-width="2" stroke-linecap="round">
+    <line x1="8" y1="18" x2="7" y2="21.5"/><line x1="12" y1="18" x2="11" y2="21.5"/><line x1="16" y1="18" x2="15" y2="21.5"/>
+  </g>
+{%- elif name == "storm" -%}
+  <path d="M6.5 14h11a4 4 0 0 0 .4-8 5.5 5.5 0 0 0-10.6 1.6A3.2 3.2 0 0 0 6.5 14z" fill="#fff" stroke="#555" stroke-width="1.6"/>
+  <path d="M12.5 14.5l-3 4.5h3l-1.5 4 4.5-5.5h-3l1.5-3z" fill="#f2a900"/>
+{%- elif name == "fog" -%}
+  <g stroke="#777" stroke-width="2" stroke-linecap="round">
+    <line x1="4" y1="9" x2="20" y2="9"/><line x1="3" y1="13" x2="18" y2="13"/><line x1="6" y1="17" x2="21" y2="17"/>
+  </g>
+{%- else -%}
+  <path d="M6 18h12a4.5 4.5 0 0 0 .5-9 6 6 0 0 0-11.6 1.8A3.6 3.6 0 0 0 6 18z" fill="#eee" stroke="#555" stroke-width="1.6"/>
+{%- endif -%}
+</svg>
+{%- endmacro -%}
+
+<header class="masthead">
+  <div class="mh-top">
+    <span>Nº {{ edition_no }}</span>
+    <span>{{ edition_label }}</span>
+    <span>{{ city }} · RJ</span>
+  </div>
+  <h1>O Matinal</h1>
+  <div class="mh-date">{{ today_long }}</div>
+</header>
+
+{% if briefing %}
+<section class="briefing"><p>{{ briefing }}</p></section>
+{% endif %}
+
+<div class="row">
+  {% if agenda is not none %}
+  <section class="col agenda">
+    <h2>Agenda de hoje</h2>
+    {% if agenda %}
+    <ul class="events">
+      {% for e in agenda %}
+      <li>
+        <span class="time">{% if e.all_day %}dia todo{% else %}{{ e.start }}{% endif %}</span>
+        <span class="what">{{ e.title }}{% if e.location %} <em>· {{ e.location }}</em>{% endif %}</span>
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <p class="empty">Nada marcado. O dia é seu.</p>
+    {% endif %}
+  </section>
+  {% endif %}
+
+  {% if weather %}
+  <section class="col weather">
+    <h2>Tempo em {{ city }}</h2>
+    <div class="wx-now">
+      {{ icon(weather.icon, 44) }}
+      <div class="wx-temps">
+        <span class="tmax">{{ weather.tmax }}°</span><span class="tmin">/ {{ weather.tmin }}°</span>
+        <div class="wx-label">{{ weather.summary }}</div>
+      </div>
+      <div class="wx-facts">
+        <div>Chuva <b>{{ weather.rain_prob }}%</b>{% if weather.rain_mm %} · {{ ("%.1f" % weather.rain_mm).replace(".", ",") }} mm{% endif %}</div>
+        <div>UV <b>{{ weather.uv }}</b></div>
+        <div>Sol {{ weather.sunrise }} – {{ weather.sunset }}</div>
+      </div>
+    </div>
+    <table class="wx-hours">
+      <tr>{% for h in weather.hours %}<td>{{ h.hour }}</td>{% endfor %}</tr>
+      <tr>{% for h in weather.hours %}<td>{{ icon(h.icon, 16) }}</td>{% endfor %}</tr>
+      <tr class="t">{% for h in weather.hours %}<td>{{ h.temp }}°</td>{% endfor %}</tr>
+      <tr class="r">{% for h in weather.hours %}<td>{{ h.rain }}%</td>{% endfor %}</tr>
+    </table>
+  </section>
+  {% endif %}
+</div>
+
+{% if kind == "saturday" and week_review %}
+<section class="review">
+  <h2>A semana em revista</h2>
+  <div class="cols">
+    {% for s in week_review.stories %}
+    <article class="story{% if loop.first %} lead{% endif %}">
+      <div class="kicker">{{ s.section }}</div>
+      <h3>{{ s.title }}</h3>
+      <p>{{ s.summary }}</p>
+    </article>
+    {% endfor %}
+  </div>
+  {% if week_review.markets %}<p class="review-markets"><b>Mercados na semana.</b> {{ week_review.markets }}</p>{% endif %}
+</section>
+{% endif %}
+
+{% if kind == "sunday" and (week_ahead or week_days) %}
+<section class="ahead">
+  <h2>A semana que vem</h2>
+  {% if week_ahead %}
+  <p class="ahead-intro">{{ week_ahead.intro }}</p>
+  {% if week_ahead.highlights %}
+  <ul class="highlights">{% for h in week_ahead.highlights %}<li>{{ h }}</li>{% endfor %}</ul>
+  {% endif %}
+  {% endif %}
+  {% if week_days %}
+  <table class="week-grid">
+    <tr>{% for d in week_days %}<th>{{ d.label }}</th>{% endfor %}</tr>
+    {% if weather and weather.week %}
+    <tr class="wk-wx">{% for w in weather.week %}<td>{{ icon(w.icon, 16) }} {{ w.tmax }}°/{{ w.tmin }}°<br><span>{{ w.rain }}% chuva</span></td>{% endfor %}</tr>
+    {% endif %}
+    <tr class="wk-ev">{% for d in week_days %}<td>
+      {% for e in d.events[:4] %}<div class="wk-e"><b>{% if e.all_day %}•{% else %}{{ e.start }}{% endif %}</b> {{ e.title }}</div>{% endfor %}
+      {% if d.events|length > 4 %}<div class="wk-more">+{{ d.events|length - 4 }}</div>{% endif %}
+    </td>{% endfor %}</tr>
+  </table>
+  {% endif %}
+</section>
+{% endif %}
+
+{% if news %}
+<section class="news">
+  <h2>{% if kind == "sunday" %}Para começar o domingo{% else %}Notícias{% endif %}</h2>
+  <div class="cols">
+    {% for n in news %}
+    <article class="story">
+      <div class="kicker">{{ n.section }}{% if n.source %} · {{ n.source }}{% endif %}</div>
+      <h3>{{ n.title }}</h3>
+      {% if n.summary %}<p>{{ n.summary }}</p>{% endif %}
+    </article>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+{% if markets %}
+<section class="markets">
+  <h2>Mercados <span class="sub">{% if kind == "saturday" %}variação na semana{% else %}último fechamento e variação diária{% endif %}</span></h2>
+  <div class="tiles">
+    {% for m in markets %}
+    {% set p = m.week_pct if kind == "saturday" else m.day_pct %}
+    <div class="tile">
+      <div class="m-label">{{ m.label }}</div>
+      <div class="m-value">{{ m.value_fmt }}</div>
+      <div class="m-pct {% if p is not none and p > 0.005 %}up{% elif p is not none and p < -0.005 %}down{% endif %}">{{ p | pct }}</div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+{% if history or quote %}
+<div class="row corner">
+  {% if history %}
+  <section class="col history">
+    <h2>Hoje na história</h2>
+    <p><b class="year">{{ history.year }}</b> {{ history.text }}</p>
+  </section>
+  {% endif %}
+  {% if quote %}
+  <section class="col quote">
+    <h2>Frase do dia</h2>
+    <blockquote>“{{ quote.text }}”<cite>— {{ quote.author }}</cite></blockquote>
+  </section>
+  {% endif %}
+</div>
+{% endif %}
+
+<footer>
+  Impresso às {{ generated_at }} · O Matinal Nº {{ edition_no }}
+  {%- if missing %} · Indisponível hoje: {{ missing | join(", ") }}{% endif %}
+</footer>
+</body>
+</html>

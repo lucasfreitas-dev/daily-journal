@@ -1,0 +1,10 @@
+# /etc/wireguard/wg0.conf on the VPS
+[Interface]
+Address = 10.88.0.1/24
+ListenPort = 51820
+PrivateKey = <VPS_PRIVATE_KEY>
+
+[Peer]
+# Mikrotik hEX (dials in from home — works even behind CGNAT)
+PublicKey = <MIKROTIK_PUBLIC_KEY>
+AllowedIPs = 10.88.0.2/32, 192.168.88.30/32
