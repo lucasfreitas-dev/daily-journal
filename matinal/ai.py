@@ -3,8 +3,10 @@
 import json
 import logging
 import os
+import shutil
 import subprocess
 import tempfile
+from pathlib import Path
 
 log = logging.getLogger(__name__)
 
@@ -125,7 +127,7 @@ def run_claude(prompt: str, schema: dict, model: str, timeout: int, token: str |
     if token:
         env["CLAUDE_CODE_OAUTH_TOKEN"] = token
     cmd = [
-        "claude", "-p",
+        claude_bin(), "-p",
         "--output-format", "json",
         "--model", model,
         "--json-schema", json.dumps(schema),
@@ -149,6 +151,23 @@ def run_claude(prompt: str, schema: dict, model: str, timeout: int, token: str |
     return out
 
 
+def _shorten(text: str, limit: int) -> str:
+    if len(text) <= limit:
+        return text
+    return text[:limit].rsplit(" ", 1)[0].rstrip(".,;:") + "…"
+
+
+def claude_bin() -> str:
+    """`claude` from PATH, else the native installer's location (sudo/cron often drop ~/.local/bin)."""
+    found = os.getenv("CLAUDE_BIN") or shutil.which("claude")
+    if found:
+        return found
+    local = Path.home() / ".local" / "bin" / "claude"
+    if local.exists():
+        return str(local)
+    raise RuntimeError("claude CLI not found (install it, or set CLAUDE_BIN in .env)")
+
+
 def fallback(kind: str, data: dict) -> dict:
     """Raw content when Claude is unavailable: first headlines per section, first history item."""
     out: dict = {"briefing": None, "quote": None, "history": None}
@@ -163,7 +182,7 @@ def fallback(kind: str, data: dict) -> dict:
         for s in SECTIONS:
             if by_section[s] and len(picked) < n:
                 h = by_section[s].pop(0)
-                picked.append({"id": h["id"], "section": s, "title": h["title"], "summary": h["summary"][:160]})
+                picked.append({"id": h["id"], "section": s, "title": h["title"], "summary": _shorten(h["summary"], 160)})
     if kind == "saturday":
         out["week_review"] = {"stories": picked, "markets": None}
     else:
